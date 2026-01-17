@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Courses</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f6fc;
+        }
+        .container {
+            width: 600px;
+            margin: 60px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .course {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Available Courses</h2>
+
+    <div th:each="course : ${courses}" class="course">
+        <h3 th:text="${course.title}"></h3>
+        <p th:text="${course.description}"></p>
+    </div>
+</div>
+
+</body>
+</html>

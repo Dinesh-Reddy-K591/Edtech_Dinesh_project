@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Coding Dashboard</title>
+
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #eef2ff, #f8fafc);
+        margin: 0;
+    }
+
+    .header {
+        background: linear-gradient(90deg, #1e3a8a, #2563eb);
+        color: white;
+        padding: 22px;
+        text-align: center;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    h2 {
+        color: #1f2937;
+        margin-bottom: 15px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 22px;
+    }
+
+    .card {
+        background: white;
+        padding: 22px;
+        border-radius: 16px;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 14px 30px rgba(37,99,235,0.35);
+    }
+
+    .icon {
+        font-size: 42px;
+    }
+
+    .title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .desc {
+        font-size: 14px;
+        color: #6b7280;
+        margin-top: 4px;
+    }
+    .streak {
+        background: linear-gradient(90deg, #22c55e, #16a34a);
+        color: white;
+        padding: 18px;
+        border-radius: 16px;
+        text-align: center;
+        font-size: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .calendar-card {
+        background: linear-gradient(135deg, #fde68a, #facc15);
+        padding: 22px;
+        border-radius: 18px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        transition: all 0.25s ease;
+    }
+
+    .calendar-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 14px 30px rgba(250,204,21,0.7);
+    }
+    .roadmap-box {
+        background: white;
+        padding: 22px;
+        border-radius: 18px;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    }
+
+    .roadmap-step {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(90deg, #f1f5f9, #ffffff);
+        padding: 14px 16px;
+        border-radius: 14px;
+        margin-bottom: 12px;
+        transition: 0.2s;
+        cursor: pointer;
+    }
+
+    .roadmap-step:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 14px rgba(0,0,0,0.08);
+    }
+
+    .step-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .step-icon {
+        font-size: 26px;
+    }
+
+    .step-title {
+        font-weight: bold;
+        color: #111827;
+    }
+
+    .step-desc {
+        font-size: 13px;
+        color: #6b7280;
+    }
+
+    .step-level {
+        font-size: 13px;
+        font-weight: bold;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+    }
+
+    .level-beginner {
+        background: #22c55e;
+    }
+
+    .level-intermediate {
+        background: #f97316;
+    }
+
+    .level-advanced {
+        background: #2563eb;
+    }
+
+    .footer {
+        text-align: center;
+        padding: 20px;
+        color: #6b7280;
+        font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="header">
+  💻 Coding Learning Dashboard
+</div>
+
+<div class="container">
+  <div class="streak">
+    🔥 Coding Streak:
+    <b><span th:text="${student.streak}">0</span> Days</b>
+  </div>
+  <h2>👨‍💻 Programming Courses</h2>
+  <div class="grid">
+
+    <div class="card" onclick="window.open('https://www.youtube.com/@Telusko','_blank')">
+      <div class="icon">☕</div>
+      <div class="title">Java</div>
+      <div class="desc">Core & Advanced Java</div>
+    </div>
+
+    <div class="card" onclick="window.open('https://www.youtube.com/@CodeWithHarry','_blank')">
+      <div class="icon">🐍</div>
+      <div class="title">Python</div>
+      <div class="desc">Beginner to Advanced</div>
+    </div>
+
+    <div class="card" onclick="window.open('https://www.youtube.com/@ApnaCollegeOfficial','_blank')">
+      <div class="icon">💻</div>
+      <div class="title">C++</div>
+      <div class="desc">DSA with C++</div>
+    </div>
+
+    <div class="card" onclick="window.open('https://www.youtube.com/@freecodecamp','_blank')">
+      <div class="icon">📄</div>
+      <div class="title">HTML</div>
+      <div class="desc">Web Structure</div>
+    </div>
+
+    <div class="card" onclick="window.open('https://www.youtube.com/@freecodecamp','_blank')">
+      <div class="icon">🎨</div>
+      <div class="title">CSS</div>
+      <div class="desc">Layouts & Design</div>
+    </div>
+
+    <div class="card" onclick="window.open('https://www.youtube.com/@freecodecamp','_blank')">
+      <div class="icon">⚡</div>
+      <div class="title">JavaScript</div>
+      <div class="desc">Dynamic Web Apps</div>
+    </div>
+
+    <div class="card" onclick="window.open('https://www.youtube.com/@ProgrammingWithMosh','_blank')">
+      <div class="icon">🗄️</div>
+      <div class="title">MySQL</div>
+      <div class="desc">Database Fundamentals</div>
+    </div>
+
+    <div class="card" onclick="window.open('https://www.youtube.com/@JavaBrainsChannel','_blank')">
+      <div class="icon">🌱</div>
+      <div class="title">Spring Boot</div>
+      <div class="desc">Backend Development</div>
+    </div>
+
+  </div>
+
+  <br><br>
+  <h2>🧠 Coding Practice</h2>
+  <div class="grid">
+
+    <div class="card" onclick="window.open('https://leetcode.com/problemset/all/','_blank')">
+      <div class="icon">🧩</div>
+      <div class="title">LeetCode</div>
+      <div class="desc">Coding Problems</div>
+    </div>
+
+    <div class="card" onclick="window.open('https://www.hackerrank.com/dashboard','_blank')">
+      <div class="icon">🏆</div>
+      <div class="title">HackerRank</div>
+      <div class="desc">DSA & Languages</div>
+    </div>
+
+    <div class="card" onclick="window.open('https://www.codechef.com/','_blank')">
+      <div class="icon">🍽️</div>
+      <div class="title">CodeChef</div>
+      <div class="desc">Competitive Coding</div>
+    </div>
+
+  </div>
+
+  <br><br>
+  <h2>🚀 Assess & Support</h2>
+  <div class="grid">
+
+    <div class="card" onclick="location.href='/mock-test'">
+      <div class="icon">📝</div>
+      <div class="title">Mock Tests</div>
+      <div class="desc">Java • Python • SQL</div>
+    </div>
+
+    <div class="card" onclick="location.href='/chatbot'">
+      <div class="icon">🤖</div>
+      <div class="title">AI Chatbot</div>
+      <div class="desc">Ask coding doubts</div>
+    </div>
+
+    <div class="card" onclick="window.open('https://flexboxfroggy.com/','_blank')">
+      <div class="icon">🎮</div>
+      <div class="title">Coding Games</div>
+      <div class="desc">Learn while playing</div>
+    </div>
+
+  </div>
+
+  <br><br>
+  <h2>🗺️ Learning Roadmap</h2>
+  <div class="roadmap-box">
+
+    <div class="roadmap-step" onclick="location.href='/roadmap/basics'">
+      <div class="step-left">
+        <div class="step-icon">✅</div>
+        <div>
+          <div class="step-title">Step 1: Basics</div>
+          <div class="step-desc">Pick a language & learn syntax</div>
+        </div>
+      </div>
+      <div class="step-level level-beginner">Beginner</div>
+    </div>
+
+    <div class="roadmap-step" onclick="location.href='/roadmap/dsa'">
+      <div class="step-left">
+        <div class="step-icon">🧠</div>
+        <div>
+          <div class="step-title">Step 2: DSA Practice</div>
+          <div class="step-desc">Arrays, Strings, Recursion</div>
+        </div>
+      </div>
+      <div class="step-level level-beginner">Beginner</div>
+    </div>
+
+    <div class="roadmap-step" onclick="location.href='/roadmap/problem-solving'">
+      <div class="step-left">
+        <div class="step-icon">🔥</div>
+        <div>
+          <div class="step-title">Step 3: Problem Solving</div>
+          <div class="step-desc">Solve daily LeetCode</div>
+        </div>
+      </div>
+      <div class="step-level level-intermediate">Intermediate</div>
+    </div>
+
+    <div class="roadmap-step" onclick="location.href='/roadmap/projects'">
+      <div class="step-left">
+        <div class="step-icon">🛠️</div>
+        <div>
+          <div class="step-title">Step 4: Build Projects</div>
+          <div class="step-desc">Mini projects + GitHub</div>
+        </div>
+      </div>
+      <div class="step-level level-intermediate">Intermediate</div>
+    </div>
+
+    <div class="roadmap-step" onclick="location.href='/roadmap/interview'">
+      <div class="step-left">
+        <div class="step-icon">🏆</div>
+        <div>
+          <div class="step-title">Step 5: Interview Ready</div>
+          <div class="step-desc">Mock tests + revision</div>
+        </div>
+      </div>
+      <div class="step-level level-advanced">Advanced</div>
+    </div>
+
+  </div>
+
+  <br><br>
+  <h2>📅 Learning Calendar</h2>
+  <div class="calendar-card" onclick="location.href='/calendar'">
+    📆 Click to view Weekly Learning Plan
+  </div>
+
+</div>
+
+<div class="footer">
+  © 2026 EdTech Learning Platform | Learn • Practice • Play • Improve
+</div>
+
+</body>
+</html>

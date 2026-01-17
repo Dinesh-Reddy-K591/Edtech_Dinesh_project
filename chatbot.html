@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Chatbot</title>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #eef2ff, #f8fafc);
+        margin: 0;
+    }
+
+    .header {
+        background: linear-gradient(90deg, #111827, #2563eb);
+        color: white;
+        padding: 18px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .chat-box {
+        width: 70%;
+        margin: 30px auto;
+        background: white;
+        border-radius: 14px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        padding: 20px;
+    }
+
+    .messages {
+        height: 350px;
+        overflow-y: auto;
+        border: 1px solid #e5e7eb;
+        padding: 12px;
+        border-radius: 12px;
+        background: #f9fafb;
+    }
+
+    .msg {
+        margin: 10px 0;
+        padding: 10px 12px;
+        border-radius: 12px;
+        max-width: 75%;
+    }
+
+    .user {
+        background: #2563eb;
+        color: white;
+        margin-left: auto;
+        text-align: right;
+    }
+
+    .bot {
+        background: #e5e7eb;
+        color: black;
+        margin-right: auto;
+    }
+
+    .input-box {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    input {
+        flex: 1;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+        outline: none;
+    }
+
+    button {
+        padding: 12px 18px;
+        border: none;
+        border-radius: 12px;
+        background: #22c55e;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #16a34a;
+    }
+
+    .back {
+        display: inline-block;
+        margin-top: 15px;
+        text-decoration: none;
+        font-weight: bold;
+        color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  🤖 AI Coding Chatbot
+</div>
+
+<div class="chat-box">
+  <div class="messages" id="messages">
+    <div class="msg bot">
+      Hi buddy 👋 I’m your AI assistant 🤖 <br>
+      Ask me anything about Java, Python, DSA, Spring Boot!
+    </div>
+  </div>
+
+  <div class="input-box">
+    <input type="text" id="userInput" placeholder="Type your doubt..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <a class="back" href="/dashboard">⬅ Back to Dashboard</a>
+</div>
+
+<script>
+  function sendMessage() {
+      let input = document.getElementById("userInput");
+      let msg = input.value.trim();
+      if (msg === "") return;
+
+      let messagesDiv = document.getElementById("messages");
+
+      // User message
+      let userDiv = document.createElement("div");
+      userDiv.className = "msg user";
+      userDiv.innerText = msg;
+      messagesDiv.appendChild(userDiv);
+
+      // Bot reply (simple logic)
+      let botDiv = document.createElement("div");
+      botDiv.className = "msg bot";
+
+      let reply = "Good question ✅ Keep practicing daily 🔥";
+
+      if (msg.toLowerCase().includes("java")) {
+          reply = "☕ Java Tip: Start with OOP concepts → Class, Object, Inheritance, Polymorphism.";
+      } else if (msg.toLowerCase().includes("python")) {
+          reply = "🐍 Python Tip: Focus on syntax, lists, loops and functions first.";
+      } else if (msg.toLowerCase().includes("spring")) {
+          reply = "🌱 Spring Boot Tip: Understand Controller → Service → Repository flow.";
+      } else if (msg.toLowerCase().includes("dsa")) {
+          reply = "🧠 DSA Tip: Start with Arrays + Strings → Then Stack & Queue → Then Trees.";
+      } else if (msg.toLowerCase().includes("leetcode")) {
+          reply = "🧩 LeetCode Tip: Solve easy problems daily before moving to medium.";
+      }
+
+      botDiv.innerText = reply;
+      messagesDiv.appendChild(botDiv);
+
+      input.value = "";
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
